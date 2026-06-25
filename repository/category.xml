@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<site>
+   <feature url="features/com.runemal.dbeaver.googlesheets.feature_0.1.9.qualifier.jar"
+            id="com.runemal.dbeaver.googlesheets.feature"
+            version="0.1.9.qualifier">
+      <category name="dbeaver-to-googlesheets"/>
+   </feature>
+   <category-def name="dbeaver-to-googlesheets" label="DBeaver Google Sheets Exporter"/>
+</site>

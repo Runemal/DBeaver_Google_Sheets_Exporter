@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+    <extension point="org.jkiss.dbeaver.dataTransfer">
+        <node ref="stream_consumer">
+            <processor
+                id="stream.google.sheets"
+                shortId="googlesheets"
+                class="com.runemal.dbeaver.googlesheets.GoogleSheetsExporter"
+                description="Export result sets to a Google Sheets spreadsheet"
+                icon="icons/google-sheets.svg"
+                label="Google Sheets"
+                contentType="text/plain"
+                appName="Google Sheets"
+                appFileExtension="googlesheets.log"
+                order="11">
+                <propertyGroup label="Google Sheets">
+                    <property id="spreadsheetId" label="Spreadsheet ID" type="string" description="Target spreadsheet ID. Optional when only Create new spreadsheet is enabled. If Create new spreadsheet and Read SQL from Google Sheets are both enabled, this is the source spreadsheet ID for SQL." defaultValue="" required="false"/>
+                    <property id="sheetName" label="Sheet name or A1 range" type="string" description="Sheet tab name, or a full A1 range such as Sheet1!A1" defaultValue="Sheet1" required="true"/>
+                    <property id="accessToken" label="OAuth access token" type="string" description="Optional bearer token with spreadsheets write permission. Leave empty when using a service account JSON file." defaultValue="" required="false"/>
+                    <property id="serviceAccountFile" label="Service account JSON file" type="string" description="Path to a Google service account JSON key file. The target spreadsheet must be shared with the service account email." defaultValue="" required="false"/>
+                    <property id="createSpreadsheet" label="Create new spreadsheet" type="boolean" description="Create a new Google spreadsheet instead of using Spreadsheet ID" defaultValue="false" required="false"/>
+                    <property id="newSpreadsheetTitle" label="New spreadsheet title" type="string" description="Title used when creating a new spreadsheet" defaultValue="DBeaver export" required="false"/>
+                    <property id="shareWithEmail" label="Share editor access with email" type="string" description="Optional email that receives editor access to a newly created spreadsheet" defaultValue="" required="false"/>
+                    <property id="shareAnyoneWithLink" label="Anyone with link can edit" type="boolean" description="Create a link-sharing editor permission on a newly created spreadsheet" defaultValue="false" required="false"/>
+                    <property id="writeMode" label="Write mode" type="string" description="Append rows or overwrite from the target start cell. Overwrite clears from the start cell to the right and down, or the bounded range for Sheet1!A1:Z1000." defaultValue="append" required="true" validValues="append,overwrite" allowCustomValues="false"/>
+                    <property id="createSheet" label="Create sheet if missing" type="boolean" description="Create the target sheet tab when it does not exist" defaultValue="true" required="false"/>
+                    <property id="readSqlFromSheet" label="Read SQL from Google Sheets" type="boolean" description="Disabled: export the current DBeaver result set. Enabled: read SQL from a Google Sheets cell, execute it in the current DBeaver connection, and export that SQL result." defaultValue="false" required="false"/>
+                    <property id="sqlCell" label="SQL source cell" type="string" description="A1 cell containing SQL, for example Query!A1" defaultValue="Query!A1" required="false"/>
+                    <property id="sqlSecurityConfirm" label="SQL security confirmation" type="string" description="Required when reading SQL from Google Sheets. Type I ACCEPT SQL RISK to confirm that external SQL may be destructive and responsibility stays with the user." defaultValue="" required="false"/>
+                    <property id="valueInputOption" label="Value input option" type="string" description="RAW keeps strings literal; USER_ENTERED lets Sheets parse formulas, dates and numbers" defaultValue="RAW" required="true" validValues="RAW,USER_ENTERED" allowCustomValues="false"/>
+                    <property id="includeHeaders" label="Include column headers" type="boolean" description="Write DBeaver column labels as the first row" defaultValue="true" required="false"/>
+                    <property id="formatValues" label="Format values as displayed" type="boolean" description="Use DBeaver display formatting instead of basic Java values" defaultValue="false" required="false"/>
+                    <property id="nullValue" label="NULL value" type="string" description="Text written for SQL NULL values" defaultValue="" required="false"/>
+                    <property id="batchSize" label="Batch size" type="integer" description="Rows sent to Google Sheets per API request" defaultValue="500" required="true"/>
+                </propertyGroup>
+            </processor>
+         </node>
+    </extension>
+</plugin>

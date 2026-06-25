@@ -1,0 +1,11 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: DBeaver Google Sheets Exporter
+Bundle-SymbolicName: com.runemal.dbeaver.googlesheets;singleton:=true
+Bundle-Version: 0.1.9.qualifier
+Bundle-Vendor: Runemal
+Bundle-RequiredExecutionEnvironment: JavaSE-21
+Require-Bundle: org.jkiss.dbeaver.model;resolution:=optional,
+ org.jkiss.dbeaver.data.transfer;resolution:=optional
+Bundle-ClassPath: .
+Automatic-Module-Name: com.runemal.dbeaver.googlesheets
